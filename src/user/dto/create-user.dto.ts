@@ -1,10 +1,9 @@
 import {
-  IsBoolean,
   IsEmail,
+  IsIn,
   IsOptional,
   IsString,
   MinLength,
-  IsIn,
 } from 'class-validator';
 import type { TipoUsuario } from '../../entity/user.entity';
 
@@ -17,14 +16,13 @@ export class CreateUserDto {
   correo: string;
 
   @IsString()
+  @MinLength(6)
+  password: string;
+
   @IsIn(['PROPIETARIO', 'INQUILINO', 'TECNICO', 'ADMINISTRADOR'])
   tipo_usuario: TipoUsuario;
 
-  @IsBoolean()
   @IsOptional()
-  verificado?: boolean;
-
   @IsString()
-  @IsOptional()
   estado_cuenta?: string;
 }
